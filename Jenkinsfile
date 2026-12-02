@@ -56,19 +56,6 @@ pipeline {
             sh 'docker logout'
         }
         success {
-            echo "Deployment successful! App is running on port ${APP_PORT}."
-        }
-        failure {
-            echo "Pipeline failed. Check Console Output for details."
-        }
-    }
-}
-
-post {
-        always {
-            sh 'docker logout'
-        }
-        success {
             mail to: 'silviaadantova@gmail.com',
                  subject: "SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                  body: "Билдът мина успешно! Виж детайли: ${env.BUILD_URL}"
@@ -79,3 +66,6 @@ post {
                  body: "Билдът се провали! Провери логовете: ${env.BUILD_URL}console"
         }
     }
+    }
+}
+
