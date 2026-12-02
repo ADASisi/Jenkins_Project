@@ -66,6 +66,5 @@ pipeline {
                  body: "Билдът се провали! Провери логовете: ${env.BUILD_URL}console"
         }
     }
-    }
 }
 
