@@ -63,3 +63,19 @@ pipeline {
         }
     }
 }
+
+post {
+        always {
+            sh 'docker logout'
+        }
+        success {
+            mail to: 'silviaadantova@gmail.com',
+                 subject: "SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                 body: "Билдът мина успешно! Виж детайли: ${env.BUILD_URL}"
+        }
+        failure {
+            mail to: 'silviaadantova@gmail.com',
+                 subject: "FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                 body: "Билдът се провали! Провери логовете: ${env.BUILD_URL}console"
+        }
+    }
