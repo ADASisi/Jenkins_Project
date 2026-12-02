@@ -7,6 +7,7 @@ app = Flask(__name__)
 def home():
     return """
     <h1>Hello from Jenkins CI/CD!</h1>
+    <h2>Hello from second test!</h>
     <p>Приложението е билднaто и деплойнато автоматично чрез Docker и Jenkins.</p>
     """
 
