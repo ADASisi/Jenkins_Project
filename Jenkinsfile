@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = "your-dockerhub-username/my-web-app"
+        DOCKER_IMAGE = "silviaantova/my-web-app"
         CONTAINER_NAME = "my-web-app-container"
         APP_PORT = "5000:5000"
     }
@@ -42,10 +42,8 @@ pipeline {
             steps {
                 sh '''
                     docker pull ${DOCKER_IMAGE}:latest
-                    # Спираме и трием стария контейнер, ако съществува (|| true предотвратява грешка при първо пускане)
                     docker stop ${CONTAINER_NAME} || true
                     docker rm ${CONTAINER_NAME} || true
-                    # Пускаме новия контейнер
                     docker run -d --name ${CONTAINER_NAME} -p ${APP_PORT} ${DOCKER_IMAGE}:latest
                 '''
             }
